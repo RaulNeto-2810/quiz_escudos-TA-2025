@@ -1,0 +1,332 @@
+[
+  {
+    "id": 1,
+    "nome": "Barcelona",
+    "pais": "Espanha",
+    "liga": "La Liga",
+    "url": "https://www.jetpunk.com/img/user-img/51/51cb1ce904-450.webp",
+    "alternativas": [
+      "Barça",
+      "FC Barcelona"
+    ]
+  },
+  {
+    "id": 2,
+    "nome": "Liverpool",
+    "pais": "Inglaterra",
+    "liga": "Premier League",
+    "url": "https://www.jetpunk.com/img/user-img/de/de8e14e66e-450.webp",
+    "alternativas": [
+      "LFC",
+      "Liverpool FC"
+    ]
+  },
+  {
+    "id": 3,
+    "nome": "Roma",
+    "pais": "Itália",
+    "liga": "Serie A",
+    "url": "https://www.jetpunk.com/img/user-img/53/5358ee830a-450.webp",
+    "alternativas": [
+      "AS Roma"
+    ]
+  },
+  {
+    "id": 4,
+    "nome": "Real Madrid",
+    "pais": "Espanha",
+    "liga": "La Liga",
+    "url": "https://www.jetpunk.com/img/user-img/a9/a974c0ca83-450.webp",
+    "alternativas": [
+      "Real",
+      "Real Madrid CF"
+    ]
+  },
+  {
+    "id": 5,
+    "nome": "Bayern Munique",
+    "pais": "Alemanha",
+    "liga": "Bundesliga",
+    "url": "https://www.jetpunk.com/img/user-img/5b/5bb3806547-450.webp",
+    "alternativas": [
+      "FC Bayern",
+      "Bayern"
+    ]
+  },
+  {
+    "id": 6,
+    "nome": "PSG",
+    "pais": "França",
+    "liga": "Ligue 1",
+    "url": "https://www.jetpunk.com/img/user-img/22/222ec5d488-450.webp",
+    "alternativas": [
+      "Paris SG",
+      "Paris Saint-Germain"
+    ]
+  },
+  {
+    "id": 7,
+    "nome": "Hull City",
+    "pais": "Inglaterra",
+    "liga": "Championship",
+    "url": "https://www.jetpunk.com/img/user-img/ee/eeea9280d4-450.webp",
+    "alternativas": [
+      "Hull"
+    ]
+  },
+  {
+    "id": 8,
+    "nome": "Olympiacos",
+    "pais": "Grécia",
+    "liga": "Super League Greece",
+    "url": "https://www.jetpunk.com/img/user-img/57/57011c9172-450.webp",
+    "alternativas": [
+      "Olympiacos CFP"
+    ]
+  },
+  {
+    "id": 9,
+    "nome": "Leicester",
+    "pais": "Inglaterra",
+    "liga": "Premier League",
+    "url": "https://www.jetpunk.com/img/user-img/98/98649d9a9a-450.webp",
+    "alternativas": [
+      "Leicester City",
+      "LCFC"
+    ]
+  },
+  {
+    "id": 10,
+    "nome": "Santos",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/c0/c0cf18f171-450.webp",
+    "alternativas": [
+      "Peixe",
+      "Santos FC"
+    ]
+  },
+  {
+    "id": 11,
+    "nome": "Galatasaray",
+    "pais": "Turquia",
+    "liga": "Süper Lig",
+    "url": "https://www.jetpunk.com/img/user-img/c1/c1b6eabbcd-450.webp",
+    "alternativas": []
+  },
+  {
+    "id": 12,
+    "nome": "Swansea",
+    "pais": "País de Gales",
+    "liga": "Championship",
+    "url": "https://www.jetpunk.com/img/user-img/5e/5e8e639885-450.webp",
+    "alternativas": [
+      "Swansea City",
+      "Swans"
+    ]
+  },
+  {
+    "id": 13,
+    "nome": "Valencia",
+    "pais": "Espanha",
+    "liga": "La Liga",
+    "url": "https://www.jetpunk.com/img/user-img/64/640aad9572-450.webp",
+    "alternativas": [
+      "Valencia CF"
+    ]
+  },
+  {
+    "id": 14,
+    "nome": "Juventus",
+    "pais": "Itália",
+    "liga": "Serie A",
+    "url": "https://www.jetpunk.com/img/user-img/b3/b3014d6e52-450.webp",
+    "alternativas": [
+      "Juve"
+    ]
+  },
+  {
+    "id": 15,
+    "nome": "Benfica",
+    "pais": "Portugal",
+    "liga": "Primeira Liga",
+    "url": "https://www.jetpunk.com/img/user-img/58/5830572a8b-450.webp",
+    "alternativas": [
+      "SL Benfica"
+    ]
+  },
+  {
+    "id": 16,
+    "nome": "Wolves",
+    "pais": "Inglaterra",
+    "liga": "Premier League",
+    "url": "https://www.jetpunk.com/img/user-img/67/67b5e853fd-450.webp",
+    "alternativas": [
+      "Wolverhampton",
+      "Wolverhampton Wanderers"
+    ]
+  },
+  {
+    "id": 17,
+    "nome": "Koln",
+    "pais": "Alemanha",
+    "liga": "Bundesliga",
+    "url": "https://www.jetpunk.com/img/user-img/14/14f882bb10-450.webp",
+    "alternativas": [
+      "FC Köln",
+      "Colônia"
+    ]
+  },
+  {
+    "id": 18,
+    "nome": "Kaizer Chiefs",
+    "pais": "África do Sul",
+    "liga": "Premier Soccer League",
+    "url": "https://www.jetpunk.com/img/user-img/a5/a516394c7b-450.webp",
+    "alternativas": [
+      "Kaizer"
+    ]
+  },
+  {
+    "id": 19,
+    "nome": "Nottingham",
+    "pais": "Inglaterra",
+    "liga": "Premier League",
+    "url": "https://www.jetpunk.com/img/user-img/5d/5d56619a3c-450.webp",
+    "alternativas": [
+      "Nottingham Forest",
+      "Forest"
+    ]
+  },
+  {
+    "id": 20,
+    "nome": "Hajduk",
+    "pais": "Croácia",
+    "liga": "Prva HNL",
+    "url": "https://www.jetpunk.com/img/user-img/79/7938aa4342-450.webp",
+    "alternativas": [
+      "Hajduk Split"
+    ]
+  },
+  {
+    "id": 21,
+    "nome": "Fluminense",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/ac/ac7c4584cc-450.webp",
+    "alternativas": [
+      "Flu",
+      "Fluminense FC"
+    ]
+  },
+  {
+    "id": 22,
+    "nome": "Nautico",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/d6/d65e569557-450.webp",
+    "alternativas": [
+      "Náutico",
+      "Clube Náutico Capibaribe"
+    ]
+  },
+  {
+    "id": 23,
+    "nome": "Íbis Sport Club",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/c5/c5cf66263b-450.webp",
+    "alternativas": [
+      "Íbis",
+      "Ibis"
+    ]
+  },
+  {
+    "id": 24,
+    "nome": "Paulista Futebol Clube",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/dc/dcab501764-450.webp",
+    "alternativas": [
+      "Paulista",
+      "Paulista FC"
+    ]
+  },
+  {
+    "id": 25,
+    "nome": "Luverdense Esporte Clube",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/a0/a07cf92618-450.webp",
+    "alternativas": [
+      "Luverdense",
+      "Luverdense EC"
+    ]
+  },
+  {
+    "id": 26,
+    "nome": "Sociedade Esportiva do Gama",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/58/586ced165c-450.webp",
+    "alternativas": [
+      "Gama",
+      "Sociedade Esportiva do Gama"
+    ]
+  },
+  {
+    "id": 27,
+    "nome": "Sport Club Corinthians Paulista",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/59/59e5143925-450.webp",
+    "alternativas": [
+      "Corinthians",
+      "Timão"
+    ]
+  },
+  {
+    "id": 28,
+    "nome": "Sampaio Corrêa Futebol Clube",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/d4/d4b08c26a3-450.webp",
+    "alternativas": [
+      "Sampaio",
+      "Sampaio Corrêa"
+    ]
+  },
+  {
+    "id": 29,
+    "nome": "Clube de Regatas do Flamengo",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/05/059146caf2-450.webp",
+    "alternativas": [
+      "Flamengo",
+      "Mengão"
+    ]
+  },
+  {
+    "id": 30,
+    "nome": "Paysandu Sport Club",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/2a/2a985e11b9-235.webp",
+    "alternativas": [
+      "Paysandu",
+      "Paysandu SC"
+    ]
+  },
+  {
+    "id": 31,
+    "nome": "Club Athletico Paranaense",
+    "pais": "Brasil",
+    "liga": "Brasileirão",
+    "url": "https://www.jetpunk.com/img/user-img/ac/ac2761258d-450.webp",
+    "alternativas": [
+      "Furacão",
+      "CAP"
+    ]
+  }
+]
