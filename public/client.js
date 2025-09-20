@@ -1,275 +1,269 @@
-// Conectar ao servidor via Socket.IO
 const socket = io();
 
-// Elementos da tela de login
-const loginScreen = document.getElementById("login-screen");
-const gameScreen = document.getElementById("game-screen");
-const usernameInput = document.getElementById("username");
-const startGameBtn = document.getElementById("start-game");
+const elements = {
+  loginScreen: document.getElementById("login-screen"),
+  gameScreen: document.getElementById("game-screen"),
+  usernameInput: document.getElementById("username"),
+  startGameBtn: document.getElementById("start-game"),
+  logoImg: document.getElementById("escudo"),
+  answerInput: document.getElementById("resposta"),
+  submitBtn: document.getElementById("enviar-resposta"),
+  rankingList: document.getElementById("ranking-list"),
+  gameOverButtons: document.getElementById("game-over-buttons"),
+  playAgainBtn: document.getElementById("play-again-btn"),
+  backToMenuBtn: document.getElementById("back-to-menu-btn"),
+  timerText: document.getElementById("timer-text"),
+  timerCircle: document.querySelector(".timer-circle")
+};
 
-// Elementos do jogo
-const img = document.getElementById("escudo");
-const respostaInput = document.getElementById("resposta");
-const enviarBtn = document.getElementById("enviar-resposta");
-const rankingList = document.getElementById("ranking-list");
+const gameState = {
+  currentUsername: "",
+  timer: null,
+  timeRemaining: 60,
+  isGameEnded: false
+};
 
-// Elementos dos botões de fim de jogo
-const gameOverButtons = document.getElementById("game-over-buttons");
-const playAgainBtn = document.getElementById("play-again-btn");
-const backToMenuBtn = document.getElementById("back-to-menu-btn");
+function initializeEventListeners() {
+  elements.startGameBtn.addEventListener("click", handleStartGame);
+  elements.usernameInput.addEventListener("keypress", handleUsernameKeypress);
+  elements.submitBtn.addEventListener("click", handleSubmitAnswer);
+  elements.answerInput.addEventListener("keypress", handleAnswerKeypress);
+  elements.playAgainBtn.addEventListener("click", handlePlayAgain);
+  elements.backToMenuBtn.addEventListener("click", handleBackToMenu);
+}
 
-let currentUsername = "";
-let gameTimer = null;
-let timeRemaining = 60;
-let gameEnded = false;
+function handleStartGame() {
+  const username = elements.usernameInput.value.trim();
+  if (!username) return;
 
-// Iniciar jogo
-startGameBtn.addEventListener("click", () => {
-  const username = usernameInput.value.trim();
-  if (username) {
-    currentUsername = username;
+  gameState.currentUsername = username;
+  socket.emit("set-username", username);
+  showGameScreen();
+}
 
-    // Enviar nome do usuário ao servidor
-    socket.emit("set-username", username);
-
-    // Trocar para tela do jogo
-    loginScreen.classList.add("hidden");
-    gameScreen.classList.remove("hidden");
+function handleUsernameKeypress(event) {
+  if (event.key === "Enter") {
+    elements.startGameBtn.click();
   }
-});
+}
 
-// Permitir iniciar com Enter no campo de username
-usernameInput.addEventListener("keypress", (e) => {
-  if (e.key === "Enter") {
-    startGameBtn.click();
+function handleSubmitAnswer() {
+  if (gameState.isGameEnded) return;
+
+  const answer = elements.answerInput.value.trim();
+  if (!answer) return;
+
+  socket.emit("resposta", answer);
+  elements.answerInput.value = "";
+  showSubmitFeedback();
+}
+
+function handleAnswerKeypress(event) {
+  if (event.key === "Enter") {
+    handleSubmitAnswer();
   }
-});
+}
 
-// Funções do temporizador
+function handlePlayAgain() {
+  resetGameState();
+  socket.emit("request-new-game");
+}
+
+function handleBackToMenu() {
+  resetGameState();
+  elements.rankingList.innerHTML = "";
+  socket.emit("leave-game");
+  showLoginScreen();
+  clearUserData();
+}
+
+function showGameScreen() {
+  elements.loginScreen.classList.add("hidden");
+  elements.gameScreen.classList.remove("hidden");
+}
+
+function showLoginScreen() {
+  elements.gameScreen.classList.add("hidden");
+  elements.loginScreen.classList.remove("hidden");
+}
+
+function clearUserData() {
+  elements.usernameInput.value = "";
+  gameState.currentUsername = "";
+}
+
 function startGameTimer() {
-  timeRemaining = 60;
-  gameEnded = false;
+  gameState.timeRemaining = 60;
+  gameState.isGameEnded = false;
   updateTimerDisplay();
 
-  gameTimer = setInterval(() => {
-    timeRemaining--;
+  gameState.timer = setInterval(() => {
+    gameState.timeRemaining--;
     updateTimerDisplay();
 
-    if (timeRemaining <= 0) {
+    if (gameState.timeRemaining <= 0) {
       endGame();
     }
   }, 1000);
 }
 
 function updateTimerDisplay() {
-  const timerText = document.getElementById("timer-text");
-  const timerCircle = document.querySelector(".timer-circle");
+  elements.timerText.textContent = gameState.timeRemaining;
+  elements.timerCircle.classList.remove("warning", "danger");
 
-  timerText.textContent = timeRemaining;
-
-  // Adicionar classes visuais baseadas no tempo
-  timerCircle.classList.remove("warning", "danger");
-
-  if (timeRemaining <= 10) {
-    timerCircle.classList.add("danger");
-  } else if (timeRemaining <= 20) {
-    timerCircle.classList.add("warning");
+  if (gameState.timeRemaining <= 10) {
+    elements.timerCircle.classList.add("danger");
+  } else if (gameState.timeRemaining <= 20) {
+    elements.timerCircle.classList.add("warning");
   }
 }
 
 function endGame() {
-  if (gameEnded) return;
+  if (gameState.isGameEnded) return;
 
-  gameEnded = true;
-  clearInterval(gameTimer);
-
-  // Desabilitar controles
-  respostaInput.disabled = true;
-  enviarBtn.disabled = true;
-  enviarBtn.textContent = "Tempo Esgotado!";
-  enviarBtn.style.background = "#cbd5e0";
-
-  // Notificar servidor que o jogo acabou
+  gameState.isGameEnded = true;
+  clearInterval(gameState.timer);
+  disableGameControls();
   socket.emit("game-ended");
 
-  // Mostrar resultado final e botões
   setTimeout(() => {
     showFinalScore();
     showGameOverButtons();
   }, 1000);
 }
 
+function disableGameControls() {
+  elements.answerInput.disabled = true;
+  elements.submitBtn.disabled = true;
+  elements.submitBtn.textContent = "Tempo Esgotado!";
+  elements.submitBtn.style.background = "#cbd5e0";
+}
+
+function enableGameControls() {
+  elements.answerInput.disabled = false;
+  elements.answerInput.value = "";
+  elements.submitBtn.disabled = false;
+  elements.submitBtn.textContent = "Enviar";
+  elements.submitBtn.style.background = "#48bb78";
+}
+
 function showFinalScore() {
-  // Procurar pela pontuação do jogador atual no ranking
+  const playerData = findCurrentPlayerInRanking();
+  const message = `🏁 Tempo esgotado!\n\n👤 Jogador: ${gameState.currentUsername}\n🏆 Posição: ${playerData.position}\n⚽ Pontuação final: ${playerData.score}\n\nObrigado por jogar!`;
+  alert(message);
+}
+
+function findCurrentPlayerInRanking() {
   const playerItems = document.querySelectorAll('.player-item');
-  let finalScore = "0 pts";
-  let playerPosition = "N/A";
+  let score = "0 pts";
+  let position = "N/A";
 
   playerItems.forEach((item, index) => {
     const playerName = item.querySelector('.player-name').textContent;
-    if (playerName === currentUsername) {
-      finalScore = item.querySelector('.player-points').textContent;
-      playerPosition = `#${index + 1}`;
+    if (playerName === gameState.currentUsername) {
+      score = item.querySelector('.player-points').textContent;
+      position = `#${index + 1}`;
     }
   });
 
-  alert(`🏁 Tempo esgotado!\n\n👤 Jogador: ${currentUsername}\n🏆 Posição: ${playerPosition}\n⚽ Pontuação final: ${finalScore}\n\nObrigado por jogar!`);
+  return { score, position };
 }
 
 function showGameOverButtons() {
-  gameOverButtons.classList.remove('hidden');
+  elements.gameOverButtons.classList.remove('hidden');
 }
 
 function hideGameOverButtons() {
-  gameOverButtons.classList.add('hidden');
+  elements.gameOverButtons.classList.add('hidden');
 }
 
 function resetGameState() {
-  // Limpar timer
-  if (gameTimer) {
-    clearInterval(gameTimer);
+  if (gameState.timer) {
+    clearInterval(gameState.timer);
   }
 
-  // Resetar variáveis do jogo
-  timeRemaining = 60;
-  gameEnded = false;
+  gameState.timeRemaining = 60;
+  gameState.isGameEnded = false;
+  gameState.timer = null;
 
-  // Resetar interface
-  respostaInput.disabled = false;
-  respostaInput.value = "";
-  enviarBtn.disabled = false;
-  enviarBtn.textContent = "Enviar";
-  enviarBtn.style.background = "#48bb78";
-
-  // Esconder botões de fim de jogo
+  enableGameControls();
   hideGameOverButtons();
-
-  // Resetar timer display
   updateTimerDisplay();
-
-  // Limpar imagem do escudo
-  img.src = "";
+  elements.logoImg.src = "";
 }
 
-// Event listeners para os botões de fim de jogo
-playAgainBtn.addEventListener("click", () => {
-  console.log("Iniciando novo jogo...");
+function showSubmitFeedback() {
+  elements.submitBtn.style.background = "#38a169";
+  elements.submitBtn.textContent = "Enviado!";
 
-  // Resetar estado do jogo
-  resetGameState();
+  setTimeout(() => {
+    if (!gameState.isGameEnded) {
+      elements.submitBtn.style.background = "#48bb78";
+      elements.submitBtn.textContent = "Enviar";
+    }
+  }, 1000);
+}
 
-  // Solicitar novo jogo ao servidor
-  socket.emit("request-new-game");
-});
+function animateLogoChange(logoUrl) {
+  elements.logoImg.style.opacity = "0";
+  setTimeout(() => {
+    elements.logoImg.src = logoUrl;
+    elements.logoImg.style.opacity = "1";
+  }, 100);
+}
 
-backToMenuBtn.addEventListener("click", () => {
-  console.log("Voltando ao menu...");
+function renderRanking(rankingData) {
+  elements.rankingList.innerHTML = "";
 
-  // Resetar estado do jogo
-  resetGameState();
+  rankingData.forEach((player, index) => {
+    const playerElement = createPlayerElement(player, index);
+    elements.rankingList.appendChild(playerElement);
+  });
+}
 
-  // Limpar ranking
-  rankingList.innerHTML = "";
+function createPlayerElement(player, index) {
+  const playerDiv = document.createElement("div");
+  playerDiv.className = "player-item";
 
-  // Notificar servidor que jogador saiu
-  socket.emit("leave-game");
+  if (index === 0) playerDiv.classList.add("first");
+  else if (index === 1) playerDiv.classList.add("second");
+  else if (index === 2) playerDiv.classList.add("third");
 
-  // Voltar para tela de login
-  gameScreen.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
+  const rankSpan = createSpanElement("player-rank", `#${index + 1}`);
+  const nameSpan = createSpanElement("player-name", getPlayerDisplayName(player));
+  const pointsSpan = createSpanElement("player-points", `${player.pontos} pts`);
 
-  // Limpar campo de nome (opcional - usuário pode querer trocar nome)
-  usernameInput.value = "";
-  currentUsername = "";
-});
+  playerDiv.appendChild(rankSpan);
+  playerDiv.appendChild(nameSpan);
+  playerDiv.appendChild(pointsSpan);
 
-// Quando receber um objeto "escudo", atualizar a imagem (primeira vez ou novo jogo)
-socket.on("escudo", (data) => {
-  console.log("Escudo inicial recebido:", data);
-  img.src = data.url;
+  return playerDiv;
+}
 
-  // Se não há timer rodando, iniciar novo jogo
-  if (!gameTimer) {
+function createSpanElement(className, textContent) {
+  const span = document.createElement("span");
+  span.className = className;
+  span.textContent = textContent;
+  return span;
+}
+
+function getPlayerDisplayName(player) {
+  return player.nome || `Jogador ${player.jogador.substring(0, 8)}...`;
+}
+
+socket.on("escudo", (logoData) => {
+  animateLogoChange(logoData.url);
+  if (!gameState.timer) {
     startGameTimer();
   }
-
-  // Animação suave na troca de escudo
-  img.style.opacity = "0";
-  setTimeout(() => {
-    img.style.opacity = "1";
-  }, 100);
 });
 
-// Quando receber um novo escudo (após acertar ou timeout)
-socket.on("novo-escudo", (data) => {
-  console.log("Novo escudo recebido:", data);
-  img.src = data.url;
-
-  // Animação suave na troca de escudo
-  img.style.opacity = "0";
-  setTimeout(() => {
-    img.style.opacity = "1";
-  }, 100);
+socket.on("novo-escudo", (logoData) => {
+  animateLogoChange(logoData.url);
 });
 
-// Enviar resposta ao servidor
-function enviarResposta() {
-  if (gameEnded) return;
-
-  const resposta = respostaInput.value.trim();
-  if (resposta) {
-    socket.emit("resposta", resposta);
-    respostaInput.value = "";
-
-    // Feedback visual
-    enviarBtn.style.background = "#38a169";
-    enviarBtn.textContent = "Enviado!";
-    setTimeout(() => {
-      if (!gameEnded) {
-        enviarBtn.style.background = "#48bb78";
-        enviarBtn.textContent = "Enviar";
-      }
-    }, 1000);
-  }
-}
-
-enviarBtn.addEventListener("click", enviarResposta);
-
-// Permitir envio com Enter
-respostaInput.addEventListener("keypress", (e) => {
-  if (e.key === "Enter") {
-    enviarResposta();
-  }
+socket.on("ranking", (rankingData) => {
+  renderRanking(rankingData);
 });
 
-// Exibir ranking atualizado
-socket.on("ranking", (ranking) => {
-  rankingList.innerHTML = "";
-  ranking.forEach((item, idx) => {
-    const playerDiv = document.createElement("div");
-    playerDiv.className = "player-item";
-
-    // Adicionar classes especiais para o pódio
-    if (idx === 0) playerDiv.classList.add("first");
-    else if (idx === 1) playerDiv.classList.add("second");
-    else if (idx === 2) playerDiv.classList.add("third");
-
-    const rankSpan = document.createElement("span");
-    rankSpan.className = "player-rank";
-    rankSpan.textContent = `#${idx + 1}`;
-
-    const nameSpan = document.createElement("span");
-    nameSpan.className = "player-name";
-    nameSpan.textContent = item.nome || `Jogador ${item.jogador.substring(0, 8)}...`;
-
-    const pointsSpan = document.createElement("span");
-    pointsSpan.className = "player-points";
-    pointsSpan.textContent = `${item.pontos} pts`;
-
-    playerDiv.appendChild(rankSpan);
-    playerDiv.appendChild(nameSpan);
-    playerDiv.appendChild(pointsSpan);
-
-    rankingList.appendChild(playerDiv);
-  });
-});
+initializeEventListeners();
